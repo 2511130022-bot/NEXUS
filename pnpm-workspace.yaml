@@ -1,0 +1,8 @@
+packages:
+  - "apps/*"
+  - "core"
+  - "packages/*"
+  - "modules/*"
+  - "tests"
+minimumReleaseAgeExclude:
+  - vite@8.4.4

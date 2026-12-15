@@ -1,0 +1,11 @@
+{
+  "name": "@nexus/tests",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@nexus/contracts": "workspace:*",
+    "@nexus/core": "workspace:*",
+    "@nexus/database": "workspace:*"
+  }
+}
