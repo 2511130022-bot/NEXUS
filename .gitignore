@@ -1,0 +1,12 @@
+node_modules/
+dist/
+*.log
+.env
+.env.*
+*.pem
+*.key
+apps/nexus/src-tauri/target/
+apps/nexus/src-tauri/gen/
+*.sqlite
+*.db
+.DS_Store
