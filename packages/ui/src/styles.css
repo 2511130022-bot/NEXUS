@@ -68,3 +68,101 @@ body {
 .nx-muted {
   color: var(--nx-color-text-muted);
 }
+
+/* ------------------------------------------------------------------ Navegación flotante */
+:root {
+  --nx-nav-clearance: 88px;
+}
+
+.nx-nav {
+  position: fixed;
+  z-index: 50;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+  max-width: calc(100vw - 24px);
+  background: var(--nx-color-surface);
+  border: 1px solid var(--nx-color-border);
+  border-radius: var(--nx-radius-pill);
+  -webkit-backdrop-filter: blur(var(--nx-blur));
+  backdrop-filter: blur(var(--nx-blur));
+  box-shadow: 0 10px 40px rgb(0 0 0 / 0.28);
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .nx-nav {
+    background: var(--nx-color-surface-solid);
+  }
+}
+@media (min-width: 720px) {
+  .nx-nav {
+    bottom: auto;
+    top: 16px;
+  }
+}
+
+.nx-nav__list {
+  display: flex;
+  gap: 4px;
+  margin: 0;
+  padding: 6px;
+  list-style: none;
+  overflow-x: auto;
+  scrollbar-width: none;
+  border-radius: inherit;
+}
+.nx-nav__list::-webkit-scrollbar {
+  display: none;
+}
+
+.nx-nav__item {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  height: 44px;
+  min-width: 44px;
+  padding: 0 11px;
+  border: 0;
+  border-radius: var(--nx-radius-pill);
+  background: transparent;
+  color: var(--nx-color-text-muted);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition:
+    background var(--nx-motion-base) var(--nx-motion-easing),
+    color var(--nx-motion-base) var(--nx-motion-easing),
+    gap var(--nx-motion-base) var(--nx-motion-easing),
+    padding var(--nx-motion-base) var(--nx-motion-easing);
+}
+.nx-nav__item:hover {
+  color: var(--nx-color-text);
+}
+.nx-nav__item:focus-visible {
+  outline: 2px solid var(--nx-color-accent);
+  outline-offset: 1px;
+}
+.nx-nav__item[aria-current="page"] {
+  gap: 8px;
+  padding: 0 16px 0 14px;
+  color: var(--nx-color-accent-contrast);
+  background: var(--nx-color-accent);
+}
+
+/* La etiqueta del destino inactivo queda solo para lectores de pantalla. */
+.nx-nav__label {
+  max-width: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition:
+    max-width var(--nx-motion-base) var(--nx-motion-easing),
+    opacity var(--nx-motion-base) var(--nx-motion-easing);
+}
+.nx-nav__item[aria-current="page"] .nx-nav__label {
+  max-width: 10rem;
+  opacity: 1;
+}
+
+.nx-glass > :is(h1, h2, h3):first-child {
+  margin-top: 0;
+}

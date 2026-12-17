@@ -79,6 +79,8 @@ function deniedStorage(moduleId: string): NexusModuleStorage {
 export class ModuleManager {
   private readonly entries = new Map<string, Entry>();
   private initOrder: string[] = [];
+  private version = 0;
+  private readonly listeners = new Set<() => void>();
 
   constructor(private readonly opts: ModuleManagerOptions) {}
 
@@ -194,6 +196,17 @@ export class ModuleManager {
     }
   }
 
+  /** Avisa de cualquier cambio de estado de un módulo (útil para `useSyncExternalStore`). */
+  subscribe(listener: () => void): () => void {
+    this.listeners.add(listener);
+    return () => this.listeners.delete(listener);
+  }
+
+  /** Contador que crece con cada cambio; sirve como instantánea estable. */
+  snapshot(): number {
+    return this.version;
+  }
+
   // ---- internos ----
 
   private async initOne(entry: Entry): Promise<void> {
@@ -278,6 +291,14 @@ export class ModuleManager {
       state,
       ...(reason === undefined ? {} : { reason }),
     });
+    this.version++;
+    for (const l of [...this.listeners]) {
+      try {
+        l();
+      } catch (err) {
+        this.opts.logger.error("Un observador del ModuleManager falló", err);
+      }
+    }
   }
 
   private must(id: string): Entry {

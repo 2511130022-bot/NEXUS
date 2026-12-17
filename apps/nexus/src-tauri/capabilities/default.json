@@ -1,7 +1,19 @@
 {
   "$schema": "../gen/schemas/desktop-schema.json",
   "identifier": "default",
-  "description": "Permisos mínimos de la ventana principal",
+  "description": "Permisos mínimos de la ventana principal: eventos/ventana de Tauri y los comandos de base de datos de NEXUS",
   "windows": ["main"],
-  "permissions": ["core:default"]
+  "permissions": [
+    "core:default",
+    "allow-db-claim-core-session",
+    "allow-db-register-module",
+    "allow-db-module-execute",
+    "allow-db-module-query",
+    "allow-db-module-kv-get",
+    "allow-db-module-kv-set",
+    "allow-db-module-kv-delete",
+    "allow-db-module-kv-keys",
+    "allow-db-core-kv-get",
+    "allow-db-core-kv-set"
+  ]
 }

@@ -16,7 +16,10 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "test": "vitest run",
-    "verify": "pnpm typecheck && pnpm lint && pnpm test && pnpm format:check"
+    "verify": "pnpm typecheck && pnpm lint && pnpm test && pnpm format:check",
+    "test:rust": "cargo test --manifest-path crates/nexus-db/Cargo.toml --tests",
+    "check:tauri": "cargo check --manifest-path apps/nexus/src-tauri/Cargo.toml",
+    "verify:all": "pnpm verify && pnpm test:rust && pnpm check:tauri"
   },
   "devDependencies": {
     "@eslint/js": "^9.0.0",

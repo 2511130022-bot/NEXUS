@@ -1,0 +1,15 @@
+[package]
+name = "nexus-db"
+version = "0.1.0"
+description = "Capa SQLite de NEXUS: migraciones, aislamiento por módulo y sesiones"
+edition = "2021"
+
+[lib]
+name = "nexus_db"
+
+[dependencies]
+rusqlite = { version = "0.44", features = ["bundled", "hooks"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+getrandom = "0.3"
+fallible-iterator = "0.3"

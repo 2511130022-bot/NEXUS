@@ -23,16 +23,18 @@ Stack: Tauri 2 · React · TypeScript estricto · Rust · SQLite · PNPM Workspa
 
 ```
 apps/nexus/            único proyecto Tauri (frontend React + src-tauri)
-core/                  @nexus/core: ModuleManager, EventBus, permisos, config, logger, capacidades
+core/                  @nexus/core: ModuleManager, EventBus, permisos, config, logger, capacidades,
+                       DashboardStore, NavigationController
+crates/nexus-db/       crate Rust (sin Tauri): SQLite, migraciones, aislamiento por módulo, sesiones
 packages/contracts/    @nexus/contracts: contratos compartidos (Zod + interfaces)
-packages/database/     @nexus/database: migraciones, namespaces, almacenamiento
+packages/database/     @nexus/database: migraciones y namespaces (TS, pruebas) + cliente de los comandos Rust
 packages/theme-engine/ @nexus/theme-engine: temas -> variables CSS --nx-*
-packages/ui/           @nexus/ui: estilos y componentes base
+packages/ui/           @nexus/ui: estilos, GlassPanel, Button, FloatingNav
 tests/                 pruebas de integración entre paquetes
 modules/               un paquete por módulo (los crean sus responsables)
 docs/                  arquitectura, contratos, colaboración, ADRs
 ```
 
-Las carpetas `services/`, `database/`, `themes/`, `scripts/` y `modules/*` no existen aún: se crean cuando tengan contenido real.
+Las carpetas `services/`, `database/`, `themes/`, `scripts/` y `modules/*` no existen aún: se crean cuando tengan contenido real. **No hay ningún módulo registrado**: los crean Claude 02 y 03.
 
-Más información: [docs/architecture.md](docs/architecture.md), [docs/contracts.md](docs/contracts.md), [docs/collaboration.md](docs/collaboration.md), [docs/status.md](docs/status.md).
+Más información: [architecture](docs/architecture.md) · [contracts](docs/contracts.md) · [collaboration](docs/collaboration.md) · [security](docs/security.md) · [status](docs/status.md).
